@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Senin İçin</title>
+<style>
+    body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: linear-gradient(135deg, #2b1055, #7597de);
+        color: white;
+        text-align: center;
+    }
+
+    header {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .hero {
+        background: rgba(0,0,0,0.35);
+        padding: 40px;
+        border-radius: 20px;
+        max-width: 720px;
+        backdrop-filter: blur(8px);
+    }
+
+    section { padding: 60px 20px; }
+
+    .card {
+        max-width: 800px;
+        margin: auto;
+        background: rgba(255,255,255,0.1);
+        padding: 30px;
+        border-radius: 20px;
+        backdrop-filter: blur(8px);
+    }
+
+    button {
+        padding: 12px 22px;
+        border: none;
+        border-radius: 12px;
+        background: #ff6b81;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 15px;
+    }
+
+    /* Slayt */
+    .slideshow img {
+        width: 100%;
+        max-width: 500px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .caption {
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: 500;
+    }
+
+    /* Aşağı ok göstergesi */
+    .downArrow {
+        margin-top: 40px;
+        font-size: 40px;
+        cursor: pointer;
+        animation: bounce 1.5s infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+        40% { transform: translateY(10px); }
+        60% { transform: translateY(5px); }
+    }
+
+    /* Açılış sürpriz ekranı */
+    #surpriseScreen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #2b1055, #7597de);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        z-index: 9999;
+        transition: opacity 1.5s ease;
+    }
+
+    #surpriseScreen.hide {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+</style>
+</head>
+<body>
+
+<!-- Müzik -->
+<audio id="bgMusic" loop>
+    <source src="muzik.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Sürpriz ekranı -->
+<div id="surpriseScreen">
+    <div>Sürprizim var...</div>
+    <button onclick="startExperience()">Sürprizi Başlat</button>
+</div>
+
+<header>
+    <div class="hero">
+        <h1>Seninle Eğlenmek Çok Güzel</h1>
+        <p>
+            Seninle gülmek, kahkaha atmak, birlikte saçmalamak…
+            Hayatın en güzel tarafı bunlar.
+        </p>
+        <p>
+            Ciddiyet bir yere kadar ama birlikte eğlenmek, birlikte çocuklaşmak
+            bence en kıymetlisi.
+        </p>
+    </div>
+        <div class="downArrow" onclick="scrollToGallery()">⬇</div>
+</header>
+
+<section>
+    <div class="card">
+        <h2>Bizz :)</h2>
+        
+        <div class="slideshow">
+            <img id="slideImage" src="image1.jpg" alt="Fotoğraf">
+            <div id="caption" class="caption">Merhaba kocam</div>
+            <button onclick="nextSlide()">Sonraki</button>
+        </div>
+    </div>
+</section>
+
+<script>
+const images = [
+    {src: "image1.jpg", text: "Merhaba kocam"},
+    {src: "image2.jpg", text: "Canım kocam"},
+    {src: "image3.jpg", text: "Lannn kocam :)"}
+];
+
+let index = 0;
+
+function nextSlide() {
+    index = (index + 1) % images.length;
+    document.getElementById("slideImage").src = images[index].src;
+    document.getElementById("caption").innerText = images[index].text;
+}
+
+function scrollToGallery() {
+    document.querySelector("section").scrollIntoView({behavior: "smooth"});
+}
+
+function startExperience() {
+    const music = document.getElementById("bgMusic");
+    music.play();
+
+    const screen = document.getElementById("surpriseScreen");
+    screen.classList.add("hide");
+    setTimeout(()=> screen.remove(),1500);
+}
+</script>
+
+</body>
+</html>
